@@ -1,0 +1,155 @@
+
+/* Configurações gerais da página */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #101010;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Estrutura principal do cronômetro */
+
+.cronometro {
+    background-color: #191919;
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid #333333;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+/* Título principal */
+
+h1 {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    color: #cccccc;
+}
+
+/* Visor do cronômetro */
+
+#tempo {
+    font-size: clamp(30px, 7vw, 64px);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -2px;
+    margin-bottom: 40px;
+}
+
+/* Organização dos botões */
+
+.controles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* Estilização dos botões */
+
+button {
+    background-color: #292929;
+    color: #ffffff;
+    border: 1px solid #404040;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s,
+                transform 0.2s;
+}
+
+button:hover {
+    background-color: #404040;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Destaque do botão iniciar */
+
+#iniciar {
+    background-color: #ffffff;
+    color: #101010;
+}
+
+#iniciar:hover {
+    background-color: #cccccc;
+}
+
+/* Área de histórico */
+
+.historico {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #333333;
+    text-align: left;
+}
+
+.historico h2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #aaaaaa;
+    margin-bottom: 20px;
+}
+
+/* Lista de tempos registrados */
+
+#lista-voltas {
+    list-style: none;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+#lista-voltas li {
+    background-color: #222222;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Adaptação para dispositivos móveis */
+
+@media (max-width: 480px) {
+    .cronometro {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    button {
+        font-size: 13px;
+        padding: 14px 8px;
+    }
+}
